@@ -4,6 +4,7 @@ const helmet = require("helmet");
 const session = require("express-session");
 const MySQLStore = require("express-mysql-session")(session);
 require("dotenv").config();
+const dbPool = require("./config/db");
 
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -49,15 +50,12 @@ app.use(
 app.use(express.json());
 
 // MySQL session store
-const sessionStore = new MySQLStore({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-    port: process.env.DB_PORT || 3306,
-    createDatabaseTable: true
-});
-
+const sessionStore = new MySQLStore(
+    {
+        createDatabaseTable: true
+    },
+    dbPool
+);
 app.use(
     session({
         key: "task_time_manager_session",
@@ -96,6 +94,6 @@ app.get("/api/db-check", async (req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
     console.log(`Backend running on port ${PORT} (${process.env.NODE_ENV || "development"})`);
 });

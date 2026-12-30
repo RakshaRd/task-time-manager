@@ -20,3 +20,6 @@ npm-debug.log*
 # Windows and macOS files
 .DS_Store
 Thumbs.db
+
+# Local database backup
+task_time_manager_backup.sql
